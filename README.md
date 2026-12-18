@@ -1,28 +1,28 @@
-# Détection automatique de phishing
+# Automatic Phishing Detection
 
-Application de Machine Learning qui analyse le **sujet** et le **contenu** d'un email et indique s'il s'agit d'une tentative de **phishing** ou d'un email **légitime**, avec une probabilité.
+A Machine Learning application that analyzes the **subject** and **body** of an email and predicts whether it is a **phishing** attempt or a **legitimate** email, with a probability score.
 
-## Fonctionnement
+## How it works
 
-1. **Nettoyage du texte** : minuscules, suppression des liens et des caractères spéciaux.
-2. **Vectorisation TF-IDF** : transformation du texte en vecteurs numériques.
-3. **Classification** : régression logistique (scikit-learn) avec équilibrage des classes.
-4. **Interface web** : application Streamlit pour tester un email en direct.
+1. **Text cleaning**: lowercasing, removal of links and special characters.
+2. **TF-IDF vectorization**: the text is turned into numerical vectors.
+3. **Classification**: logistic regression (scikit-learn) with class balancing.
+4. **Web interface**: a Streamlit app to test any email live.
 
-## Structure du projet
+## Project structure
 
 ```
 phishing_project/
-├── app.py               # Interface web (Streamlit)
+├── app.py                # Web interface (Streamlit)
 ├── data/
-│   └── emails.csv       # Jeu de données d'exemple (subject, body, label)
+│   └── emails.csv        # Sample dataset (subject, body, label)
 ├── models/
-│   ├── model.joblib     # Modèle entraîné
-│   └── vectorizer.joblib# Vectoriseur TF-IDF
+│   ├── model.joblib      # Trained model
+│   └── vectorizer.joblib # TF-IDF vectorizer
 ├── src/
-│   ├── train.py         # Entraînement et évaluation du modèle
-│   ├── predict.py       # Fonction de prédiction
-│   └── test_report.py   # Rapport de classification sur tout le dataset
+│   ├── train.py          # Model training and evaluation
+│   ├── predict.py        # Prediction function
+│   └── test_report.py    # Classification report on the whole dataset
 └── requirements.txt
 ```
 
@@ -32,34 +32,33 @@ phishing_project/
 git clone https://github.com/zainab463/phishing_project.git
 cd phishing_project
 python -m venv venv
-# Windows : venv\Scripts\activate   |   Linux/macOS : source venv/bin/activate
+# Windows: venv\Scripts\activate   |   Linux/macOS: source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Utilisation
+## Usage
 
-Toutes les commandes se lancent depuis la racine du projet.
+Run all commands from the project root.
 
 ```bash
-# Entraîner le modèle
+# Train the model
 python src/train.py
 
-# Tester quelques emails d'exemple
+# Test a few sample emails
 python src/predict.py
 
-# Lancer l'interface web
+# Launch the web interface
 streamlit run app.py
 ```
 
-## Données
+## Data
 
-`data/emails.csv` contient des emails d'exemple en français, étiquetés `1` (phishing) ou `0` (légitime). Ce jeu de données est petit et sert à la démonstration ; les résultats s'amélioreront avec un dataset plus large.
+`data/emails.csv` contains sample emails in French, labeled `1` (phishing) or `0` (legitimate). This dataset is small and meant for demonstration; results will improve with a larger dataset.
 
-## Technologies
+## Tech stack
 
 Python · pandas · scikit-learn · joblib · Streamlit
 
-## Auteure
+## Author
 
-**Zainab Miladi** — Ingénierie des systèmes informatiques, réseaux et cybersécurité
-GitHub : [@zainab463](https://github.com/zainab463)
+**Zainab Miladi** — [@zainab463](https://github.com/zainab463)
